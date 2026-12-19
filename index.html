@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="Rig Browser — search, browse, and launch games from one cinematic workspace.">
+  <title>Rig Browser</title>
+  <link rel="icon" href="assets/rig-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/animations.css">
+</head>
+<body data-background="nebula">
+  <div class="startup" id="startup" aria-label="Starting Rig">
+    <div class="startup-logo">R</div>
+    <p>RIG BROWSER</p>
+    <div class="startup-line"><i></i></div>
+  </div>
+
+  <dialog class="mathos" id="mathosWelcome" aria-labelledby="mathosTitle">
+    <header class="mathos-header"><h1 id="mathosTitle">Mathos</h1></header>
+    <section class="mathos-content" aria-labelledby="mathosQuestion">
+      <p class="mathos-label">Number puzzle</p>
+      <h2 id="mathosQuestion">What number comes next?</h2>
+      <p class="mathos-sequence"><span>2,</span> <span>4,</span> <span>8,</span> <span>16,</span> <span>?</span></p>
+      <form id="mathosPuzzle">
+        <label for="mathosAnswer">Your answer</label>
+        <div class="mathos-answer-row">
+          <input id="mathosAnswer" inputmode="numeric" autocomplete="off" pattern="[0-9]+" required>
+          <button type="submit">Check</button>
+        </div>
+        <p id="mathosFeedback" role="status"></p>
+      </form>
+      <form method="dialog">
+        <button class="mathos-continue">Continue to Rig →</button>
+      </form>
+    </section>
+  </dialog>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <span>R</span>
+        <div><b>RIG</b><small>BROWSER</small></div>
+        <button id="collapseSidebar" title="Collapse sidebar">«</button>
+      </div>
+
+      <div class="shortcuts" aria-label="Quick links">
+        <button data-shortcut="https://www.youtube.com" aria-label="YouTube"><img alt="" src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=64"></button>
+        <button data-shortcut="https://discord.com/app" aria-label="Discord"><img alt="" src="https://www.google.com/s2/favicons?domain=discord.com&amp;sz=64"></button>
+        <button data-shortcut="https://www.google.com" aria-label="Google"><img alt="" src="https://www.google.com/s2/favicons?domain=www.google.com&amp;sz=64"></button>
+        <button data-shortcut="https://open.spotify.com" aria-label="Spotify"><img alt="" src="https://www.google.com/s2/favicons?domain=open.spotify.com&amp;sz=64"></button>
+        <button data-shortcut="https://www.instagram.com" aria-label="Instagram"><img alt="" src="https://www.google.com/s2/favicons?domain=instagram.com&amp;sz=64"></button>
+        <button id="newTabShortcut" aria-label="New tab"><i>＋</i></button>
+      </div>
+
+      <div class="tabs-heading"><span>TABS</span><button id="newTabButton">New Tab&nbsp; ＋</button></div>
+      <div class="tab-list" id="tabList" role="tablist" aria-orientation="vertical"></div>
+
+      <nav class="side-nav" aria-label="Rig sections">
+        <button data-route="games"><i><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg></i><span>Games</span><b>469</b></button>
+        <button data-route="home"><i>⌂</i><span>Home</span></button>
+        <button data-route="settings"><i>⚙</i><span>Settings</span></button>
+        <button data-route="coming"><i>＋</i><span>Coming Soon</span></button>
+      </nav>
+
+      <div class="side-footer"><span><i></i> SYSTEM ONLINE</span><small>RIG v2</small></div>
+    </aside>
+
+    <section class="workspace">
+      <header class="toolbar">
+        <div class="toolbar-left">
+          <button id="toggleSidebar" title="Toggle sidebar">▯</button>
+          <button id="goBack" title="Back">←</button>
+          <button id="goForward" title="Forward">→</button>
+          <button id="reloadPage" title="Reload">↻</button>
+        </div>
+
+        <form class="ttab-cur" id="omniboxForm">
+          <label class="addr">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="address-lock" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"></path><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M8 11v-4a4 4 0 1 1 8 0v4"></path></svg>
+            <input id="omnibox" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="go" aria-label="Address" placeholder="Search or enter address" type="text">
+            <span class="kb">Ctrl K</span>
+          </label>
+          <button id="omniboxSubmit" class="address-submit" type="submit" disabled aria-label="Go" title="Go">→</button>
+        </form>
+
+        <div class="toolbar-right">
+          <button id="focusButton" title="Focus the web viewport">⛶</button>
+          <button id="openExternal" title="Open in a normal tab">↗</button>
+        </div>
+      </header>
+
+      <main class="stage" id="browserStage">
+        <section class="page home-page active" id="page-home" data-page="home">
+          <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="dot-grid" aria-hidden="true"></div>
+          <div class="home-content">
+            <div class="rig-script">Rig</div>
+            <p>YOUR WEB. YOUR GAMES. ONE PLACE.</p>
+            <form class="home-search" id="homeSearchForm">
+              <span>⌕</span>
+              <input id="homeSearch" class="search-input" placeholder="Search" aria-label="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" type="text">
+              <button id="homeSearchSubmit" class="search-submit" type="submit" disabled aria-label="Search" title="Search">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </form>
+            <div class="home-actions">
+              <button data-route="games"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg></i> Games</button>
+              <button data-shortcut="https://www.youtube.com"><i>▶</i> Video</button>
+              <button data-shortcut="https://discord.com/app"><i>◖◗</i> Chat</button>
+              <button data-route="settings"><i>⚙</i> Settings</button>
+            </div>
+          </div>
+          <div class="home-meta"><span>DuckDuckGo search</span><b>PRIVATE MODE</b></div>
+        </section>
+
+        <section class="page games-page" id="page-games" data-page="games">
+          <div class="page-topline">
+            <div><small>RIG LIBRARY / 01</small><h1>Games.</h1><p>Select a title to launch it inside the Rig viewport.</p></div>
+            <b id="gameTotal">469</b>
+          </div>
+          <div class="catalog-tools">
+            <label><span>⌕</span><input id="gameSearch" type="search" autocomplete="off" placeholder="Search the entire catalog..."></label>
+            <button id="randomGame">SURPRISE ME&nbsp; ✦</button>
+          </div>
+          <nav class="game-site-links" aria-label="Game sites">
+            <a href="https://greenlightrooms.melandbri.net/" target="_blank" rel="noopener noreferrer">Greenlight Rooms <span aria-hidden="true">↗</span></a>
+            <a href="https://belguga.cfd/" target="_blank" rel="noopener noreferrer">Belguga <span aria-hidden="true">↗</span></a>
+          </nav>
+          <div class="games-grid" id="gamesGrid"></div>
+          <div class="games-empty" id="gamesEmpty"><b>Nothing found</b><span>Try another title.</span></div>
+          <button class="load-more" id="loadMore">LOAD MORE&nbsp; ↓</button>
+        </section>
+
+        <section class="page search-page" id="page-search" data-page="search">
+          <div class="search-shell">
+            <header class="search-heading">
+              <span class="ddg-mark">D</span>
+              <div><small>POWERED BY DUCKDUCKGO</small><h1 id="searchHeading">Search</h1><p>Instant answers and related topics, without embedding DuckDuckGo.</p></div>
+            </header>
+            <a class="full-search-button" id="fullDuckSearch" target="_blank" rel="noopener noreferrer">View full results on DuckDuckGo ↗</a>
+            <div class="search-status" id="searchStatus" role="status"><i></i><span>Looking up Instant Answers…</span></div>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </section>
+
+        <section class="page settings-page" id="page-settings" data-page="settings">
+          <div class="page-topline"><div><h1>Settings</h1></div></div>
+          <div class="settings-grid">
+            <article class="setting-block wide">
+              <header><span>02</span><div><h2>Background</h2><p>Choose a built-in scene or paste a custom image.</p></div></header>
+              <div class="background-grid" id="backgroundGrid">
+                <button data-background="nebula"><i class="nebula"></i><b>Nebula</b></button>
+                <button data-background="void"><i class="void"></i><b>Void</b></button>
+                <button data-background="aurora"><i class="aurora"></i><b>Aurora</b></button>
+                <button data-background="ember"><i class="ember"></i><b>Ember</b></button>
+              </div>
+              <form class="proxy-form" id="backgroundForm">
+                <label for="backgroundUrl">Custom background URL</label>
+                <div><input id="backgroundUrl" type="url" placeholder="https://.../background.jpg"><button>Apply</button></div>
+              </form>
+            </article>
+
+            <article class="setting-block">
+              <header><span>03</span><div><h2>Motion</h2><p>Keep the energy or make Rig calmer.</p></div></header>
+              <label class="switch"><span><b>Reduce motion</b><small>Disable most animations</small></span><input id="reduceMotion" type="checkbox"><i></i></label>
+            </article>
+
+            <article class="setting-block">
+              <header><span>04</span><div><h2>Reset</h2><p>Restore Rig's original local settings.</p></div></header>
+              <button class="danger-button" id="resetSettings">RESET LOCAL SETTINGS</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="page coming-page" id="page-coming" data-page="coming">
+          <div><small>RIG MODULE / 03</small><h1>Something new<br>is loading.</h1><p>Favorites, profiles, and custom shortcuts are next.</p><i></i></div>
+        </section>
+
+        <section class="web-surface" id="webSurface" aria-label="Rig web viewport">
+          <div class="web-loading" id="webLoading"><i></i><b>OPENING PAGE</b><span id="loadingAddress"></span></div>
+          <iframe id="webFrame" title="Rig web content" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe>
+          <div class="frame-warning" id="frameWarning">
+            <b>Page not showing?</b><span>Open it in a browser tab if embedding is unavailable.</span>
+            <button id="warningExternal">OPEN EXTERNALLY ↗</button>
+          </div>
+        </section>
+
+        <div class="focus-bar" id="focusBar">
+          <span class="focus-brand">R</span>
+          <div><small>RIG VIEWPORT</small><b id="focusTitle">Web</b></div>
+          <button id="exitFocus">EXIT FOCUS&nbsp; ×</button>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="assets/games-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

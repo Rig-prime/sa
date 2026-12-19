@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" role="img" aria-labelledby="title description">
+  <title id="title">Mathos number puzzle</title>
+  <desc id="description">What number comes next in the sequence 2, 4, 8, 16?</desc>
+  <rect width="900" height="540" fill="#fffaf7"/>
+  <path d="M0 84h900" stroke="#eadeda"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="42" y="55" fill="#b82638" font-size="33" font-weight="700">Mathos</text>
+    <text x="110" y="180" fill="#685766" font-size="20">Number puzzle</text>
+    <text x="110" y="240" fill="#251f28" font-size="47" font-weight="700">What number comes next?</text>
+    <g fill="#f6e7e3">
+      <rect x="110" y="288" width="105" height="90" rx="13"/>
+      <rect x="231" y="288" width="105" height="90" rx="13"/>
+      <rect x="352" y="288" width="105" height="90" rx="13"/>
+      <rect x="473" y="288" width="105" height="90" rx="13"/>
+    </g>
+    <rect x="594" y="288" width="105" height="90" rx="13" fill="#b82638"/>
+    <g fill="#251f28" font-size="38" font-weight="700" text-anchor="middle">
+      <text x="162.5" y="347">2</text>
+      <text x="283.5" y="347">4</text>
+      <text x="404.5" y="347">8</text>
+      <text x="525.5" y="347">16</text>
+      <text x="646.5" y="347" fill="#fff">?</text>
+    </g>
+    <text x="110" y="446" fill="#685766" font-size="17">Play the interactive puzzle on Rig at rig-prime.github.io/sa/</text>
+  </g>
+</svg>
